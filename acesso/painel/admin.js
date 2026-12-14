@@ -3,12 +3,12 @@ import {
   listarTodos, salvarProduto, atualizarCampos, excluirProduto, enviarFoto,
   assistenteCriar, assistenteAjustar, assistenteGerenciar, avisoFotos,
   listarCategorias, salvarCategoria, renomearCategoria, excluirCategoria, reordenarCategorias, categoriasDeFabrica,
-  listarFila, adicionarFila, atualizarFila, removerFila, filaLocal, lerAjuste, salvarAjuste, lerDash, faltaSetupMetricas } from "../../dados.js?v=0a62131a68";
+  listarFila, adicionarFila, atualizarFila, removerFila, filaLocal, lerAjuste, salvarAjuste, lerDash, faltaSetupMetricas } from "../../dados.js?v=5adddf3cf3";
 import {
   LOJAS, TIPOS, CAMPANHA, LEITURA_AUTOMATICA_ML, linkValido, dinheiro, desconto, esc, quando, expiracaoPara, milhar, semAcento,
   campanhaAtiva, naCampanha,
-} from "../../comum.js?v=0a62131a68";
-import { pareceGestao, interpretarLocal, acharProdutos, descreverMudancas, alteracoesVazias } from "../../gestor.js?v=0a62131a68";
+} from "../../comum.js?v=5adddf3cf3";
+import { pareceGestao, interpretarLocal, acharProdutos, descreverMudancas, alteracoesVazias } from "../../gestor.js?v=5adddf3cf3";
 
 const $ = (s) => document.querySelector(s);
 // De qual loja é o link (Mercado Livre, Amazon, Shopee ou TikTok Shop)?
@@ -54,7 +54,7 @@ function toast(msg) {
 // Imagens do site guardadas como "img/..." são relativas à raiz (vitrine); o painel fica em /acesso/painel/.
 const daRaiz = (u) => (u && !/^([a-z]+:|\/)/i.test(u) ? `../../${u}` : u);
 
-// Aberto pelo botão "Mandar pro Bassualdo" numa janelinha: só salva na fila e fecha.
+// Aberto pelo botão "Mandar pro Lucas" numa janelinha: só salva na fila e fecha.
 const modoRapido = new URLSearchParams(location.search).has("rapido") && /^#coletar=/.test(location.hash);
 function rapido(icone, titulo, texto = "") {
   $("#rapido").hidden = false;
@@ -146,7 +146,7 @@ $("#resetar-demo").addEventListener("click", () => {
   location.reload();
 });
 
-// ---------- fila: produtos do botão "Mandar pro Bassualdo" ----------
+// ---------- fila: produtos do botão "Mandar pro Lucas" ----------
 let fila = [];
 
 // O link parece de afiliado? true / false / null (não dá pra saber)
@@ -328,7 +328,7 @@ function renderFila() {
           </div>
         </li>`;
       }).join("")
-    : `<li class="p-dica">Nada esperando. Use o botão <strong>✦ Mandar pro Bassualdo</strong> na página do produto para mandar produtos pra cá.</li>`;
+    : `<li class="p-dica">Nada esperando. Use o botão <strong>✦ Mandar pro Lucas</strong> na página do produto para mandar produtos pra cá.</li>`;
 }
 
 // Troca do link (afiliado) direto na fila: salva ao sair do campo.
@@ -525,7 +525,7 @@ function abrirRascunho(p, { editando = false, origem = "ml", motivo = "" } = {})
   aviso.hidden = editando;
   aviso.className = "p-aviso" + (origem === "falhou" ? " p-aviso--erro" : "");
   aviso.textContent =
-    origem === "fila" ? "Veio do botão “Mandar pro Bassualdo”. Confira os dados, escolha a categoria e cole o seu link de afiliado no botão da loja."
+    origem === "fila" ? "Veio do botão “Mandar pro Lucas”. Confira os dados, escolha a categoria e cole o seu link de afiliado no botão da loja."
     : origem === "ml" ? "Confira os dados e ajuste o que quiser."
     : origem === "falhou" ? `Não consegui puxar os dados automaticamente (${motivo}). Sem problema: anexe as fotos ou um print e preencha abaixo.`
     : "Anexe as fotos ou um print e preencha abaixo.";

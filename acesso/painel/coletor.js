@@ -1,4 +1,4 @@
-// "Mandar pro Bassualdo": roda na página do produto que o Lucas está vendo (Mercado Livre, Amazon, Shopee
+// "Mandar pro Lucas": roda na página do produto que o Lucas está vendo (Mercado Livre, Amazon, Shopee
 // ou TikTok Shop), lê o que está na tela e abre o painel com o produto, que entra na fila para aprovar.
 // Não é robô: só lê a página que ela mesma abriu no navegador dela.
 // O painel transforma este arquivo no favorito (bookmarklet), trocando __PAINEL__ pelo endereço do painel.

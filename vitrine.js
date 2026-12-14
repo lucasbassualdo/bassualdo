@@ -1,10 +1,10 @@
-import { listarVitrine, listarCategorias, modoDemo } from "./dados.js?v=0a62131a68";
-import { registrar } from "./metricas.js?v=0a62131a68";
-import { agendarComunidade } from "./comunidade.js?v=0a62131a68";
+import { listarVitrine, listarCategorias, modoDemo } from "./dados.js?v=5adddf3cf3";
+import { registrar } from "./metricas.js?v=5adddf3cf3";
+import { agendarComunidade } from "./comunidade.js?v=5adddf3cf3";
 import {
   LOJAS, TIPOS, CAMPANHA, lojasDoProduto, dinheiro, desconto, quando, semAcento, esc, estrelas, milhar,
   campanhaAtiva, naCampanha, GRUPOS, GRUPO_MAIS, grupoDaCategoria, grupoPorId, imagemPadraoCategoria, CATEGORIAS_PADRAO,
-} from "./comum.js?v=0a62131a68";
+} from "./comum.js?v=5adddf3cf3";
 
 const $ = (s) => document.querySelector(s);
 

@@ -227,7 +227,7 @@ details[open] > .p-cats__titulo::after { content: "▴"; }
 .p-item__cat { font: inherit; font-size: .78rem; color: var(--bordo); border: 1px solid var(--linha); border-radius: 999px; padding: .1rem .5rem; background: #fff; max-width: 180px; }
 .p-item__cat--vazia { border-color: var(--bordo); background: var(--blush); font-weight: 600; }
 
-/* fila do botão "Mandar pro Bassualdo" */
+/* fila do botão "Mandar pro Lucas" */
 .p-fila__cabeca { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
 .p-fila__cabeca h2 span { font-family: var(--sans); font-size: .9rem; color: var(--rose); }
 .p-fila__instalar-btn { font-size: .8rem; color: var(--bordo); border: 1px solid var(--linha); border-radius: 999px; padding: .35rem .8rem; background: #fff; }

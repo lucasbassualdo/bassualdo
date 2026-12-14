@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../base.css?v=0a62131a68">
-  <link rel="stylesheet" href="admin.css?v=0a62131a68">
+  <link rel="stylesheet" href="../../base.css?v=5adddf3cf3">
+  <link rel="stylesheet" href="admin.css?v=5adddf3cf3">
 </head>
 <body class="painel">
   <div class="aviso-demo" id="aviso-demo" hidden>Modo demonstração: nada vai para o ar de verdade. <button id="resetar-demo">recomeçar exemplos</button></div>
@@ -40,18 +40,18 @@
     <!-- MINI DASH: números de hoje e da semana (o relatório completo fica em dash/) -->
     <section class="p-mini-dash" id="mini-dash" aria-label="Números da loja" hidden></section>
 
-    <!-- FILA: produtos enviados pelo botão "Mandar pro Bassualdo" -->
+    <!-- FILA: produtos enviados pelo botão "Mandar pro Lucas" -->
     <section class="p-cartao p-fila" id="fila">
       <div class="p-fila__cabeca">
         <h2>Esperando aprovação <span id="fila-n"></span></h2>
         <span class="p-fila__botoes">
           <button type="button" class="p-fila__instalar-btn" id="abrir-afiliado">seus códigos de afiliado</button>
-          <button type="button" class="p-fila__instalar-btn" id="abrir-instalar">botão “Mandar pro Bassualdo”</button>
+          <button type="button" class="p-fila__instalar-btn" id="abrir-instalar">botão “Mandar pro Lucas”</button>
         </span>
       </div>
       <p class="p-aviso" id="aviso-fila-local" hidden>A fila está guardada só neste navegador. Para ver a fila em qualquer aparelho, rode uma vez no Supabase o arquivo <code>supabase/SETUP-COMPLETO.sql</code> (SQL Editor &gt; New query &gt; colar &gt; Run).</p>
       <form class="p-instalar" id="form-afiliado" hidden>
-        <p><strong>Link de afiliado automático.</strong> Com os seus códigos, o painel transforma o link normal da loja no seu link de afiliado sozinho (no botão “Mandar pro Bassualdo” e no chat). Faça isso uma vez só.</p>
+        <p><strong>Link de afiliado automático.</strong> Com os seus códigos, o painel transforma o link normal da loja no seu link de afiliado sozinho (no botão “Mandar pro Lucas” e no chat). Faça isso uma vez só.</p>
         <label class="p-campo">Amazon: seu ID de rastreamento <small>(Associados &gt; “ID de rastreamento”, ex.: bassualdo-20)</small>
           <input id="af-amazon" placeholder="ex.: bassualdo-20" autocomplete="off"></label>
         <label class="p-campo">Mercado Livre: cole um link seu de afiliado <small>(gere qualquer link no portal de afiliados, abra no navegador e copie o endereço inteiro que aparecer, com “matt_word”)</small>
@@ -61,29 +61,29 @@
         <p><button class="p-botao p-botao--mini" type="submit">salvar códigos</button></p>
       </form>
       <div class="p-instalar" id="instalar" hidden>
-        <p><strong>Como funciona:</strong> abra o produto no site da loja (Mercado Livre, Amazon, Shopee ou TikTok Shop), toque no favorito <strong>✦ Mandar pro Bassualdo</strong> e ele vem pra cá, com nome, preço, avaliações e fotos. Mande quantos quiser; depois é só aprovar um por um.</p>
+        <p><strong>Como funciona:</strong> abra o produto no site da loja (Mercado Livre, Amazon, Shopee ou TikTok Shop), toque no favorito <strong>✦ Mandar pro Lucas</strong> e ele vem pra cá, com nome, preço, avaliações e fotos. Mande quantos quiser; depois é só aprovar um por um.</p>
         <div class="p-passos" id="passos-iphone">
           <p><strong>No iPhone (Safari):</strong></p>
           <ol>
             <li>Toque em <button type="button" class="p-botao p-botao--mini" data-copiar-bookmarklet>copiar código</button></li>
-            <li>Ainda nesta página, toque em <strong>Compartilhar</strong> (o quadrado com a setinha ⬆︎) e em <strong>Adicionar Favorito</strong>. Troque o nome para <em>Mandar pro Bassualdo</em> e toque em <strong>Salvar</strong>.</li>
-            <li>Toque no ícone de <strong>livro</strong> (Favoritos), depois em <strong>Editar</strong>, e toque no favorito <em>Mandar pro Bassualdo</em>.</li>
+            <li>Ainda nesta página, toque em <strong>Compartilhar</strong> (o quadrado com a setinha ⬆︎) e em <strong>Adicionar Favorito</strong>. Troque o nome para <em>Mandar pro Lucas</em> e toque em <strong>Salvar</strong>.</li>
+            <li>Toque no ícone de <strong>livro</strong> (Favoritos), depois em <strong>Editar</strong>, e toque no favorito <em>Mandar pro Lucas</em>.</li>
             <li>No campo do endereço, <strong>apague tudo</strong>, toque e segure, escolha <strong>Colar</strong> e toque em <strong>OK</strong> e depois em <strong>OK</strong> de novo.</li>
           </ol>
-          <p><strong>Pra usar:</strong> abra o produto <strong>no Safari</strong> (se abrir o app da loja, volte, segure o link e escolha “Abrir no Safari”), toque no ícone de livro e em <em>Mandar pro Bassualdo</em>.</p>
+          <p><strong>Pra usar:</strong> abra o produto <strong>no Safari</strong> (se abrir o app da loja, volte, segure o link e escolha “Abrir no Safari”), toque no ícone de livro e em <em>Mandar pro Lucas</em>.</p>
         </div>
         <div class="p-passos" id="passos-android">
           <p><strong>No Android (Chrome):</strong></p>
           <ol>
             <li>Toque em <button type="button" class="p-botao p-botao--mini" data-copiar-bookmarklet>copiar código</button></li>
             <li>Toque em ⋮ e na estrela ☆ para salvar esta página nos favoritos. Toque em <strong>Editar</strong>.</li>
-            <li>Nome: <em>Mandar pro Bassualdo</em>. No endereço (URL), apague tudo e cole o código. Salve.</li>
+            <li>Nome: <em>Mandar pro Lucas</em>. No endereço (URL), apague tudo e cole o código. Salve.</li>
           </ol>
-          <p><strong>Pra usar:</strong> na página do produto, digite <em>Mandar</em> na barra de endereço e toque no favorito <em>Mandar pro Bassualdo</em>.</p>
+          <p><strong>Pra usar:</strong> na página do produto, digite <em>Mandar</em> na barra de endereço e toque no favorito <em>Mandar pro Lucas</em>.</p>
         </div>
         <div class="p-passos" id="passos-pc">
           <p><strong>No computador:</strong> mostre a barra de favoritos (Ctrl+Shift+B; no Mac, Cmd+Shift+B) e <strong>arraste este botão</strong> para ela:</p>
-          <p><a class="p-bookmarklet" id="bookmarklet" href="#" title="arraste para a barra de favoritos">✦ Mandar pro Bassualdo</a></p>
+          <p><a class="p-bookmarklet" id="bookmarklet" href="#" title="arraste para a barra de favoritos">✦ Mandar pro Lucas</a></p>
         </div>
         <textarea class="p-codigo" id="codigo-bookmarklet" readonly rows="3" hidden aria-label="código do botão"></textarea>
         <p class="p-dica">O botão lê só a página que você abriu, no seu navegador. O link que ele traz é o link normal da loja: troque pelo seu <strong>link de afiliado</strong> antes de publicar.</p>
@@ -212,7 +212,7 @@
     </section>
   </main>
 
-  <!-- envio rápido pelo botão "Mandar pro Bassualdo": salva e fecha sozinho -->
+  <!-- envio rápido pelo botão "Mandar pro Lucas": salva e fecha sozinho -->
   <div class="p-rapido" id="rapido" hidden>
     <div class="p-rapido__caixa">
       <span class="p-rapido__icone" id="rapido-icone">✦</span>
@@ -223,6 +223,6 @@
   </div>
   <div class="p-toast" id="toast" role="status" hidden></div>
 
-  <script type="module" src="admin.js?v=0a62131a68"></script>
+  <script type="module" src="admin.js?v=5adddf3cf3"></script>
 </body>
 </html>

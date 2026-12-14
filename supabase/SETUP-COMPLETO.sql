@@ -180,7 +180,7 @@ alter table public.produtos add constraint produtos_um_link
   check (coalesce(link_ml, link_amazon, link_shopee, link_tiktok) is not null);
 
 -- ===== migrations/20261210000000_fila.sql =====
--- Fila de produtos enviados pelo botão "Mandar pro Bassualdo" (bookmarklet), esperando o Lucas aprovar.
+-- Fila de produtos enviados pelo botão "Mandar pro Lucas" (bookmarklet), esperando o Lucas aprovar.
 -- Só a admin vê e mexe.
 create table if not exists public.fila (
   id uuid primary key default gen_random_uuid(),
@@ -216,7 +216,7 @@ grant select, insert, update, delete on public.ajustes to service_role;
 
 -- ===== conferência =====
 -- 1) Seu e-mail de login precisa estar aqui para publicar. Descomente, troque e rode:
--- insert into public.admins (email) values ('email-da-gey@exemplo.com') on conflict do nothing;
+-- insert into public.admins (email) values ('seu-email@exemplo.com') on conflict do nothing;
 -- 2) Veja quem é admin hoje:
 select email as admins_cadastrados from public.admins;
 

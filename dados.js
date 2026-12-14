@@ -1,7 +1,7 @@
 // Camada de dados: Supabase quando configurado, senão localStorage com exemplos.
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=0a62131a68";
-import { EXEMPLOS, produtoDeExemploImportado } from "./exemplos.js?v=0a62131a68";
-import { CATEGORIAS_PADRAO } from "./comum.js?v=0a62131a68";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=5adddf3cf3";
+import { EXEMPLOS, produtoDeExemploImportado } from "./exemplos.js?v=5adddf3cf3";
+import { CATEGORIAS_PADRAO } from "./comum.js?v=5adddf3cf3";
 
 export const modoDemo = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 
@@ -199,14 +199,14 @@ export async function enviarFoto(arquivo) {
   if (!error) return cliente.storage.from("fotos").getPublicUrl(caminho).data.publicUrl;
 
   // Sem o espaço de fotos configurado: guarda a foto (menor) dentro do próprio anúncio
-  // para a Gey não ficar travada. O SQL de setup resolve de vez.
+  // para o Lucas não ficar travado. O SQL de setup resolve de vez.
   console.warn("Upload no Storage falhou, usando foto embutida:", error);
   avisoFotos = "As fotos estão sendo guardadas dentro do anúncio porque o espaço de fotos do Supabase ainda não foi criado (rode o supabase/SETUP-COMPLETO.sql).";
   return paraDataURL(await reduzir(blob, 800, 0.78).catch(() => blob));
 }
 
 // ---------- assistente (IA) ----------
-// Traduz os erros das Edge Functions para algo que a Gey entenda.
+// Traduz os erros das Edge Functions para algo que o Lucas entenda.
 async function erroDaFuncao(error, nome, padrao) {
   const status = error?.context?.status;
   const comStatus = (e) => Object.assign(e, { status });

@@ -4,7 +4,7 @@ Vitrine masculina de afiliado do Lucas Bassualdo: ajuda o homem a se reposiciona
 Feita a partir da base da Genally (mesmo painel, coletor, métricas e assistente), com marca, categorias e textos próprios.
 
 - `index.html` (raiz): vitrine pública. Banners, especial sazonal, categorias, promo do dia (com contagem), promo da semana, "vale a pena", maiores descontos e busca com filtros. A URL guarda o filtro: `?cat=Tênis`, `?grupo=casa`, `?tipo=dia`, `?tag=natal`, `?q=furadeira`.
-- `acesso/painel/`: painel do Lucas (chat que monta o anúncio a partir do link, fila do botão "Mandar pro Bassualdo", categorias, códigos de afiliado). `acesso/painel/dash/`: métricas.
+- `acesso/painel/`: painel do Lucas (chat que monta o anúncio a partir do link, fila do botão "Mandar pro Lucas", categorias, códigos de afiliado). `acesso/painel/dash/`: métricas.
 - **Por que vale** (`veredito`): uma frase do Lucas, até 160 caracteres, que aparece no cartão e no detalhe do produto. Preenche no formulário do anúncio. A IA não escreve essa frase: é opinião sua.
 - `comum.js` > `GRUPOS`: departamentos do menu (Roupas, Calçados, Acessórios, Cuidados, Tech & Setup, Casa & Jardim). Categoria nova cai no departamento pelas `pistas` do nome; o que não encaixar vai para "Mais".
 - `comum.js` > `CAMPANHA`: especial sazonal (hoje: Presentes de Natal, até 26/12). Para a próxima, troque nome, tag, textos, imagem e data.

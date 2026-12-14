@@ -1,4 +1,4 @@
--- Fila de produtos enviados pelo botão "Mandar pro Bassualdo" (bookmarklet), esperando o Lucas aprovar.
+-- Fila de produtos enviados pelo botão "Mandar pro Lucas" (bookmarklet), esperando o Lucas aprovar.
 -- Só a admin vê e mexe.
 create table if not exists public.fila (
   id uuid primary key default gen_random_uuid(),

@@ -1,5 +1,5 @@
-import { sessaoAtual, lerDash, faltaSetupMetricas } from "../../../dados.js?v=0a62131a68";
-import { LOJAS } from "../../../comum.js?v=0a62131a68";
+import { sessaoAtual, lerDash, faltaSetupMetricas } from "../../../dados.js?v=5adddf3cf3";
+import { LOJAS } from "../../../comum.js?v=5adddf3cf3";
 
 const $ = (s) => document.querySelector(s);
 const COR = { visitantes: "#2C5AA0", cliques: "#C8742A" }; // azul x âmbar: par seguro para daltonismo

@@ -6,9 +6,9 @@ Ele cria/atualiza tabelas, permissões, o espaço de fotos e as categorias. Pode
 
 Depois cadastre quem pode publicar (troque pelo seu e-mail):
 ```sql
-insert into public.admins (email) values ('email-da-gey@exemplo.com');
+insert into public.admins (email) values ('seu-email@exemplo.com');
 ```
-E crie o login dela em Authentication > Users > Add user (e-mail + senha, "Auto Confirm User").
+E crie o seu login em Authentication > Users > Add user (e-mail + senha, "Auto Confirm User").
 Em Authentication > Sign In / Providers, desligue "Allow new users to sign up".
 
 ## 2. IA do assistente
