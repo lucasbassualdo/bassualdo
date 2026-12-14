@@ -10,6 +10,7 @@ Feita a partir da base da Genally (mesmo painel, coletor, métricas e assistente
 - `comum.js` > `CAMPANHA`: especial sazonal (hoje: Presentes de Natal, até 26/12). Para a próxima, troque nome, tag, textos, imagem e data.
 - `comum.js` > `COMUNIDADE`: grupo de WhatsApp. Com o link vazio, o popup não aparece. Quando criar o grupo, cole o link e gere o QR: `pip install segno` e `python3 -c "import segno; segno.make('LINK', error='h').save('img/comunidade-qr.svg', scale=10, border=0, dark='#49382F', light=None)"`. Depois acrescente no rodapé do `index.html`: `<li><a href="LINK" data-comunidade>Grupo no WhatsApp</a></li>`.
 - `img/`: fotos de categoria e banners do Unsplash (licença livre para uso comercial, sem obrigação de crédito; o rodapé dá o crédito mesmo assim).
+- Menu: os 6 departamentos e as 25 subcategorias aparecem sempre. Cada departamento abre um painel com foto e frase (`foto` e `frase` em `GRUPOS`, `comum.js`); subcategoria sem oferta aparece como "em breve", sem link.
 - Identidade: tons terrosos editoriais. Marrom café `#49382F` (estrutura), oliva `#77745B` (botões e selos), areia `#D8C8B5`, off-white `#F4F0E9` (fundo) e grafite `#292929` (texto); títulos em Playfair Display, texto em Inter. As variáveis de cor em `base.css` mantêm os nomes da base da Genally (`--bordo` é o café, `--caramelo` é o oliva dos botões).
 
 Sem `config.js` preenchido, tudo roda em modo demonstração com produtos de exemplo.

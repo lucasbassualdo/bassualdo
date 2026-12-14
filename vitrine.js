@@ -1,10 +1,10 @@
-import { listarVitrine, listarCategorias, modoDemo } from "./dados.js?v=5adddf3cf3";
-import { registrar } from "./metricas.js?v=5adddf3cf3";
-import { agendarComunidade } from "./comunidade.js?v=5adddf3cf3";
+import { listarVitrine, listarCategorias, modoDemo } from "./dados.js?v=7701caec65";
+import { registrar } from "./metricas.js?v=7701caec65";
+import { agendarComunidade } from "./comunidade.js?v=7701caec65";
 import {
   LOJAS, TIPOS, CAMPANHA, lojasDoProduto, dinheiro, desconto, quando, semAcento, esc, estrelas, milhar,
   campanhaAtiva, naCampanha, GRUPOS, GRUPO_MAIS, grupoDaCategoria, grupoPorId, imagemPadraoCategoria, CATEGORIAS_PADRAO,
-} from "./comum.js?v=5adddf3cf3";
+} from "./comum.js?v=7701caec65";
 
 const $ = (s) => document.querySelector(s);
 
@@ -122,7 +122,8 @@ function trilho(lista, id) {
 }
 
 // ---------- menu e rodapé ----------
-// Departamentos com as categorias que têm oferta no ar (o visitante nunca cai numa página vazia)
+// Departamentos com todas as subcategorias: o menu mostra a estrutura completa da loja.
+// Subcategoria ainda sem oferta aparece como "em breve" (sem link), pra ninguém cair numa página vazia.
 function menuGrupos() {
   const contagem = contar(produtos, (p) => p.categoria);
   const n = new Map(contagem.map(([c, k]) => [semAcento(c), k]));
@@ -130,13 +131,11 @@ function menuGrupos() {
   for (const [c] of contagem) if (!nomes.some((x) => semAcento(x) === semAcento(c))) nomes.push(c);
   const grupos = [...GRUPOS, GRUPO_MAIS].map((g) => ({ ...g, itens: [] }));
   for (const nome of nomes) {
-    const k = n.get(semAcento(nome)) ?? 0;
-    if (!k) continue;
     grupos.find((g) => g.id === grupoDaCategoria(nome).id).itens.push({
-      nome, n: k, imagem: categorias.find((c) => semAcento(c.nome) === semAcento(nome))?.imagem,
+      nome, n: n.get(semAcento(nome)) ?? 0, imagem: categorias.find((c) => semAcento(c.nome) === semAcento(nome))?.imagem,
     });
   }
-  return grupos.filter((g) => g.itens.length).map((g) => ({ ...g, total: g.itens.reduce((a, i) => a + i.n, 0) }));
+  return grupos.filter((g) => g.id !== "mais" || g.itens.some((i) => i.n)).map((g) => ({ ...g, total: g.itens.reduce((a, i) => a + i.n, 0) }));
 }
 
 // Miniaturas de uma lista de categorias, sem repetir imagem lado a lado. Prioridade:
@@ -184,7 +183,7 @@ function renderMenu() {
   menuAberto = "";
 
   // rodapé: categorias na ordem dos departamentos
-  $("#rodape-cats").innerHTML = grupos.flatMap((g) => g.itens).map((c) => `<li><a href="${linkCat(c.nome)}" data-nav>${esc(c.nome)}</a></li>`).join("");
+  $("#rodape-cats").innerHTML = grupos.flatMap((g) => g.itens).filter((c) => c.n).map((c) => `<li><a href="${linkCat(c.nome)}" data-nav>${esc(c.nome)}</a></li>`).join("");
 }
 
 function painelOfertas() {
@@ -207,14 +206,31 @@ function painelOfertas() {
 
 function painelGrupo(g) {
   const mini = miniaturas(g.itens);
-  return `<div class="menu-painel__in">
-    <a class="menu-painel__tudo" href="?grupo=${g.id}" data-nav>Ver tudo em ${esc(g.nome)} <span>${qtd(g.total)}</span> <b aria-hidden="true">→</b></a>
-    <ul class="menu-painel__cats">${g.itens.map((c) => `
-      <li><a class="menu-painel__cat" href="${linkCat(c.nome)}" data-nav>
-        <span class="menu-painel__img">${mini.get(c.nome)}</span>
-        <span>${esc(c.nome)}<small>${qtd(c.n)}</small></span>
-      </a></li>`).join("")}
-    </ul>
+  const temOferta = g.total > 0;
+  const destaqueTxt = `
+      ${g.foto ? `<img src="${esc(g.foto)}" alt="" loading="lazy">` : ""}
+      <span class="menu-destaque__txt">
+        <small>Departamento</small>
+        <strong>${esc(g.nome)}</strong>
+        ${g.frase ? `<em>${esc(g.frase)}</em>` : ""}
+        <b>${temOferta ? `Ver tudo · ${qtd(g.total)} <i aria-hidden="true">→</i>` : "Ofertas chegando em breve"}</b>
+      </span>`;
+  const destaque = temOferta
+    ? `<a class="menu-destaque" href="?grupo=${g.id}" data-nav>${destaqueTxt}</a>`
+    : `<div class="menu-destaque menu-destaque--breve">${destaqueTxt}</div>`;
+  const item = (c) => {
+    const miolo = `<span class="menu-painel__img">${mini.get(c.nome)}</span>
+        <span>${esc(c.nome)}<small>${c.n ? qtd(c.n) : "em breve"}</small></span>`;
+    return c.n
+      ? `<li><a class="menu-painel__cat" href="${linkCat(c.nome)}" data-nav>${miolo}</a></li>`
+      : `<li><span class="menu-painel__cat menu-painel__cat--breve" aria-disabled="true">${miolo}</span></li>`;
+  };
+  return `<div class="menu-painel__in menu-painel__in--grupo">
+    ${destaque}
+    <div class="menu-painel__lista">
+      <p class="menu-painel__titulo">Navegue por ${esc(g.nome.toLowerCase())}</p>
+      <ul class="menu-painel__cats">${g.itens.map(item).join("")}</ul>
+    </div>
   </div>`;
 }
 
