@@ -1,6 +1,6 @@
 // Métricas da vitrine: visitas, produtos abertos e cliques nos botões das lojas (aparecem no Dash do painel).
 // Nada pessoal: só um código aleatório por navegador para contar pessoas únicas e a origem da visita.
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=7701caec65";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=fe4da3c6bb";
 
 const demo = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 export const CHAVE_EVENTOS_DEMO = "bassualdo-eventos-demo";

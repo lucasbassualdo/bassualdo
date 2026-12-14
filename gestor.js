@@ -2,7 +2,7 @@
 // "muda o preço do tênis para 149,90", "pausa o aparador", "exclui o fone", "lista as promos do dia".
 // A IA (função assistente, modo "gerenciar") interpreta; este arquivo tem um intérprete simples
 // para quando a IA não está disponível (e para o modo demonstração), e o que é comum aos dois.
-import { semAcento, TIPOS, dinheiro } from "./comum.js?v=7701caec65";
+import { semAcento, TIPOS, dinheiro } from "./comum.js?v=fe4da3c6bb";
 
 export const ACOES = ["editar", "pausar", "reativar", "excluir", "renovar", "listar", "abrir_formulario", "novo_anuncio", "nenhuma"];
 

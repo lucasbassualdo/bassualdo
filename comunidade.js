@@ -1,6 +1,6 @@
 // Popup da comunidade (grupo de WhatsApp), 4 s depois de entrar no site.
 // Quem fecha não vê de novo por 3 dias; quem entra no grupo não vê mais.
-import { COMUNIDADE, esc } from "./comum.js?v=7701caec65";
+import { COMUNIDADE, esc } from "./comum.js?v=fe4da3c6bb";
 
 const CHAVE = "bassualdo-comunidade";
 const ESPERA = 4000;
