@@ -1,0 +1,70 @@
+/* Base compartilhada entre vitrine e painel: cores, tipografia e peças comuns */
+:root {
+  /* Identidade Bassualdo: azul-marinho (estrutura) e verde-escuro (ação), fundo claro neutro.
+     Os nomes das variáveis vieram da base da Genally: --bordo é o marinho, --caramelo é o verde dos botões. */
+  --bordo: #14284A;          /* azul-marinho (cor principal) */
+  --bordo-escuro: #0C1A33;
+  --rose: #1E5A43;           /* verde-escuro (rótulos, selos) */
+  --blush: #DFE7E2;          /* cinza-esverdeado claro */
+  --creme: #EAEFEB;
+  --creme-claro: #F4F7F5;
+  --caramelo: #22694D;       /* verde-escuro dos botões */
+  --verde-claro: #8FC4A6;    /* verde suave para texto sobre o marinho */
+  --texto: #142033;
+  --texto-suave: #556274;
+  --linha: rgba(20, 40, 74, 0.13);
+  --fundo-foto: #EFF2F0;
+  --natal: #1E5A43;
+  --ouro: #22694D;
+  --verde: #1E5A43;
+  --raio: 10px;
+  --sombra: 0 6px 20px rgba(12, 26, 51, 0.10);
+  --serif: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;  /* títulos */
+  --sans: "Inter", system-ui, sans-serif;
+  --ml: #FFE600;
+  --amazon: #FF9900;
+  --shopee: #EE4D2D;
+  --tiktok: #111111;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); color: var(--texto); background: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+
+.aviso-demo { background: var(--caramelo); color: var(--texto); text-align: center; font-size: 0.85rem; padding: 0.4rem 1rem; }
+.aviso-demo code { background: rgba(255,255,255,.4); padding: 0 .3em; border-radius: 4px; }
+
+.v-marca { font-family: var(--serif); font-weight: 700; font-size: 1.9rem; line-height: 1; text-decoration: none; white-space: nowrap; letter-spacing: .1em; text-transform: uppercase; }
+.v-marca small { display: block; font-family: var(--sans); font-size: .55rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--texto-suave); margin-top: .3rem; }
+.v-marca span { font-family: var(--sans); font-size: .62rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; opacity: .75; margin-left: .4rem; vertical-align: middle; }
+
+.ponto { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
+.ponto--ml { background: var(--ml); outline: 1px solid #d9c400; }
+.ponto--amazon { background: var(--amazon); }
+.ponto--shopee { background: var(--shopee); }
+.ponto--tiktok { background: var(--tiktok); }
+
+.selo { font-size: .66rem; font-weight: 600; padding: .2rem .5rem; border-radius: 5px; text-transform: uppercase; letter-spacing: .04em; }
+.selo--estatico { display: inline-block; margin-bottom: .6rem; }
+.selo--dia { background: var(--bordo); color: #fff; }
+.selo--semana { background: var(--caramelo); color: #fff; }
+.selo--achadinho { background: #fff; color: var(--bordo); border: 1px solid var(--bordo); }
+.selo--natal { background: var(--natal); color: #fff; }
+
+.off { background: var(--verde); color: #fff; font-weight: 700; font-size: .78rem; padding: .18rem .45rem; border-radius: 5px; }
+
+.estrelas { color: #E3A008; letter-spacing: 1px; }
+
+.comprar { display: block; text-align: center; text-decoration: none; font-weight: 600; font-size: .84rem; padding: .62rem .7rem; border-radius: 8px; transition: filter .15s, transform .15s, background .15s; }
+.comprar:hover { filter: brightness(.96); transform: translateY(-1px); }
+.comprar--ml { background: var(--ml); color: #2D3277; }
+.comprar--amazon { background: #fff; color: var(--texto); border: 1.5px solid var(--amazon); }
+.comprar--shopee { background: #fff; color: var(--shopee); border: 1.5px solid var(--shopee); }
+.comprar--tiktok { background: #fff; color: var(--tiktok); border: 1.5px solid var(--tiktok); }
+
+.tag { font-size: .8rem; padding: .2rem .65rem; border-radius: 999px; background: var(--fundo-foto); color: var(--bordo); }
+.tag:hover { background: var(--creme); }
+.tag.ativo { background: var(--bordo); color: #fff; }
